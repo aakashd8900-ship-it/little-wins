@@ -9,11 +9,14 @@ const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const crypto = require("crypto");
 const OpenAI = require("openai");
-const path = require("path");
+const fs = require("fs");
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
-const DATA_DIR = path.join(__dirname, "data");
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
+
+fs.mkdirSync(DATA_DIR, { recursive: true });
+
 const db = new Database(path.join(DATA_DIR, "little-wins.db"));
 db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
