@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ff"><title>Little Wins — Make life feel lighter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<section id="authView" class="auth-shell">
+ <div class="auth-art">
+  <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+  <div class="brand light"><span class="brand-mark">✳</span> little wins</div>
+  <div class="auth-copy"><span class="eyebrow">YOUR LIFE, IN A BETTER FLOW</span><h1>Big changes<br>start with <em>little wins.</em></h1><p>Your money, goals, routines and plans — finally working together.</p></div>
+  <div class="floating-note note-a"><span>✦</span><div><b>You're making progress</b><small>One day at a time.</small></div></div>
+  <div class="floating-note note-b"><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div><div><b>Money, made clearer</b><small>Know where it goes.</small></div></div>
+  <div class="auth-foot">A little more clarity. A little less chaos.</div>
+ </div>
+ <div class="auth-panel">
+  <div class="mobile-brand brand"><span class="brand-mark">✳</span> little wins</div>
+  <div class="auth-card">
+   <div class="auth-tabs"><button class="auth-tab active" data-auth="login">Sign in</button><button class="auth-tab" data-auth="register">Create account</button></div>
+   <div id="loginForm">
+    <h2>Welcome back.</h2><p class="muted">Your next little win is waiting.</p>
+    <label>Email address<input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email"></label>
+    <label>Password<input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password"></label>
+    <button class="primary full" id="loginBtn">Let's go <span>↗</span></button>
+   </div>
+   <div id="registerForm" hidden>
+    <h2>Let's make life lighter.</h2><p class="muted">Create your space. Your data stays yours.</p>
+    <label>Your name<input id="regName" placeholder="What should we call you?" autocomplete="name"></label>
+    <label>Email address<input id="regEmail" type="email" placeholder="you@example.com" autocomplete="email"></label>
+    <label>Create password<input id="regPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password"></label>
+    <button class="primary full" id="registerBtn">Send verification code <span>↗</span></button>
+   </div>
+   <div id="verifyForm" hidden>
+    <div class="verify-icon">✉</div><h2>Check your inbox.</h2><p class="muted">We sent a 6-digit code to <b id="verifyEmailLabel"></b>. It expires in 10 minutes.</p>
+    <label>Verification code<input id="otpCode" inputmode="numeric" maxlength="6" placeholder="000000" class="otp-input"></label>
+    <button class="primary full" id="verifyBtn">Verify & create account <span>↗</span></button>
+    <button class="text-button" id="backRegister">Use a different email</button>
+   </div>
+   <p class="auth-legal">By continuing, you agree to use Little Wins responsibly. Your account data is private to you.</p>
+   <p id="authError" class="error" role="alert"></p>
+  </div>
+ </div>
+</section>
+
+<div id="appView" class="app-shell" hidden>
+ <aside class="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">✳</span> little wins<span class="brand-dot">.</span></a>
+  <div class="workspace-label">YOUR SPACE</div>
+  <nav class="nav">
+   <button class="nav-item active" data-page="overview"><span>◫</span> Overview</button>
+   <button class="nav-item" data-page="money"><span>↗</span> Money</button>
+   <button class="nav-item" data-page="tasks"><span>☑</span> Tasks & habits</button>
+   <button class="nav-item" data-page="goals"><span>◎</span> Goals</button>
+   <button class="nav-item" data-page="assistant"><span>✳</span> AI Life Operator <i class="new-pill">AI</i></button>
+  </nav>
+  <div class="sidebar-bottom">
+   <div class="upgrade-card"><div class="sparkle">✦</div><b>Make room for more.</b><p>Advanced insights are on the way.</p><span>Little Wins Plus · Soon</span></div>
+   <div class="profile-row"><div class="avatar" id="avatar">LW</div><div class="profile-text"><b id="userName">Your space</b><small id="userEmail"></small></div><button id="logoutBtn" class="icon-button" title="Sign out">↗</button></div>
+  </div>
+ </aside>
+ <main class="main-area">
+  <header class="topbar"><div><span class="breadcrumb">YOUR SPACE</span><span class="crumb-divider">/</span><b id="pageName">Overview</b></div><div class="top-actions"><span class="date-chip" id="todayLabel"></span><button class="top-avatar" id="topAvatar">LW</button></div></header>
+  <div class="page-wrap">
+   <section class="page active" id="page-overview">
+    <div class="welcome-row"><div><span class="eyebrow purple">A FRESH LITTLE START</span><h1 id="greeting">Good morning.</h1><p class="muted">A clearer view of your day starts here.</p></div><button class="soft-button" data-goto="assistant">✳ Ask Little Wins</button></div>
+    <div class="hero-grid">
+     <div class="hero-card"><div class="hero-top"><span>MONTHLY OVERVIEW</span><span class="live-dot">● LIVE</span></div><div class="hero-balance" id="heroRemaining">₹0</div><p>Remaining from your recorded income</p><div class="hero-progress"><i id="heroProgress"></i></div><div class="hero-foot"><span id="heroSpent">₹0 spent</span><span id="heroIncome">₹0 income</span></div><div class="hero-deco">✳</div></div>
+     <div class="quote-card"><div class="quote-mark">“</div><p>Progress isn't always loud. Sometimes it's just showing up again.</p><span>YOUR LITTLE REMINDER FOR TODAY</span><div class="quote-spark">✦</div></div>
+    </div>
+    <div class="stat-grid">
+     <div class="stat-card"><div class="stat-head"><span>Expenses this month</span><span class="stat-icon pink">↘</span></div><b id="statSpent">₹0</b><small>From recorded transactions</small></div>
+     <div class="stat-card"><div class="stat-head"><span>Open tasks</span><span class="stat-icon blue">☑</span></div><b id="statTasks">0</b><small>Small steps add up</small></div>
+     <div class="stat-card"><div class="stat-head"><span>Active goals</span><span class="stat-icon green">◎</span></div><b id="statGoals">0</b><small>Keep your future in sight</small></div>
+    </div>
+    <div class="content-grid">
+     <div class="panel"><div class="panel-heading"><div><h3>Your spending</h3><p class="muted">Where your money went this month</p></div><button class="link-button" data-goto="money">View money ↗</button></div><div id="spendingBreakdown" class="breakdown"><div class="empty-state">Add your first expense to see the picture.</div></div></div>
+     <div class="panel"><div class="panel-heading"><div><h3>Next little steps</h3><p class="muted">A few things to move forward</p></div><button class="link-button" data-goto="tasks">All tasks ↗</button></div><div id="overviewTasks" class="task-list compact"><div class="empty-state">Your list is a blank canvas.</div></div></div>
+    </div>
+    <div class="panel goals-panel"><div class="panel-heading"><div><h3>Goals in motion</h3><p class="muted">Every contribution counts.</p></div><button class="link-button" data-goto="goals">See goals ↗</button></div><div id="overviewGoals" class="goal-grid"><div class="empty-state">Give yourself something to look forward to.</div></div></div>
+   </section>
+
+   <section class="page" id="page-money">
+    <div class="page-intro"><span class="eyebrow purple">YOUR MONEY, LESS MYSTERY</span><h1>Money, made clearer.</h1><p class="muted">Know what came in, what went out, and what you can do next.</p></div>
+    <div class="money-summary">
+     <div class="money-card income-card"><span>Monthly income</span><b id="moneyIncome">₹0</b><small>Set your take-home income</small><button class="light-button" id="editIncomeBtn">Edit income ↗</button></div>
+     <div class="money-card"><span>Spent this month</span><b id="moneySpent">₹0</b><small>Recorded expenses</small></div>
+     <div class="money-card"><span>Available after spending</span><b id="moneyLeft">₹0</b><small>Before unrecorded commitments</small></div>
+    </div>
+    <div class="content-grid money-grid">
+     <div class="panel"><div class="panel-heading"><div><h3>Quick expense</h3><p class="muted">Capture it while it's fresh.</p></div><span class="panel-emoji">✦</span></div>
+      <form id="expenseForm" class="form-grid"><label>Amount (₹)<input id="expenseAmount" type="number" min="1" step="0.01" placeholder="250" required></label><label>Category<select id="expenseCategory"><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Education</option><option>Health</option><option>Entertainment</option><option>Other</option></select></label><label class="span-two">What was it for?<input id="expenseNote" placeholder="Lunch with friends"></label><label>Date<input id="expenseDate" type="date" required></label><button class="primary align-end">Add expense +</button></form>
+     </div>
+     <div class="panel"><div class="panel-heading"><div><h3>Budget calculator</h3><p class="muted">Give every rupee a little direction.</p></div><span class="panel-emoji">🧮</span></div>
+      <form id="budgetForm" class="form-grid"><label>Category<input id="budgetCategory" placeholder="Food" required></label><label>Monthly limit (₹)<input id="budgetAmount" type="number" min="1" step="1" placeholder="5000" required></label><button class="primary span-two">Set budget limit ↗</button></form>
+      <div class="calculator-box"><div class="calc-title">QUICK SPLIT CALCULATOR</div><label>Monthly income (₹)<input id="calcIncome" type="number" min="0" placeholder="30000"></label><div class="split-results"><div><small>Needs · 50%</small><b id="calcNeeds">₹0</b></div><div><small>Wants · 30%</small><b id="calcWants">₹0</b></div><div><small>Savings · 20%</small><b id="calcSavings">₹0</b></div></div><p class="tiny-note">A starting framework, not a rule. Adjust it to your actual needs.</p></div>
+     </div>
+    </div>
+    <div class="panel"><div class="panel-heading"><div><h3>Your budgets</h3><p class="muted">Limits compared with recorded spending this month.</p></div></div><div id="budgetList" class="budget-list"><div class="empty-state">Set a budget to start protecting your plans.</div></div></div>
+    <div class="panel"><div class="panel-heading"><div><h3>Recent transactions</h3><p class="muted">Your latest recorded expenses.</p></div></div><div id="expenseList" class="transaction-list"><div class="empty-state">Your transactions will show up here.</div></div></div>
+   </section>
+
+   <section class="page" id="page-tasks">
+    <div class="page-intro"><span class="eyebrow purple">ONE THING AT A TIME</span><h1>Make space to do.</h1><p class="muted">Turn the swirl in your head into a few clear next steps.</p></div>
+    <div class="panel"><div class="panel-heading"><div><h3>Add a little step</h3><p class="muted">Small tasks. Real momentum.</p></div></div><form id="taskForm" class="inline-form"><input id="taskTitle" placeholder="e.g. Finish probability assignment" required><input id="taskDue" type="date"><select id="taskPriority"><option>Normal</option><option>High</option><option>Low</option></select><button class="primary">Add task +</button></form></div>
+    <div class="panel"><div class="panel-heading"><div><h3>Your task list</h3><p class="muted">Progress, not perfection.</p></div><span id="taskCount" class="count-pill">0 open</span></div><div id="taskList" class="task-list"><div class="empty-state">Nothing here yet. That's okay.</div></div></div>
+   </section>
+
+   <section class="page" id="page-goals">
+    <div class="page-intro"><span class="eyebrow purple">FUTURE YOU IS CHEERING</span><h1>Give your goals a place.</h1><p class="muted">A dream gets easier to reach when you can see the next step.</p></div>
+    <div class="panel"><div class="panel-heading"><div><h3>Start a new goal</h3><p class="muted">Name it, give it a target, and keep moving.</p></div></div><form id="goalForm" class="inline-form"><input id="goalTitle" placeholder="e.g. New laptop" required><input id="goalTarget" type="number" min="1" placeholder="Target amount ₹" required><input id="goalDate" type="date"><button class="primary">Create goal +</button></form></div>
+    <div id="goalList" class="goal-grid large"><div class="empty-state">Your future plans will live here.</div></div>
+   </section>
+
+   <section class="page" id="page-assistant">
+    <div class="page-intro assistant-intro"><span class="eyebrow purple">THINK CLEARER, MOVE LIGHTER</span><h1>Your life, with a little intelligence.</h1><p class="muted">Ask about your recorded money, tasks and goals. Get answers grounded in your Little Wins data.</p></div>
+    <div class="assistant-layout"><div class="assistant-main">
+      <div class="assistant-banner"><div class="ai-orb">✳</div><div><b>Hey <span id="assistantName">there</span>, what are we figuring out?</b><p>I can help you understand your records and plan your next move.</p></div><span class="online-dot"></span></div>
+      <div id="chatMessages" class="chat-messages"><div class="chat-message bot"><div class="chat-avatar">✳</div><div class="bubble">I'm your Little Wins assistant. I can look at your recorded spending, budgets, tasks and goals. What would you like to understand today?</div></div></div>
+      <div class="suggestion-row"><button class="suggestion" data-prompt="How much have I spent this month?">How am I spending? ↗</button><button class="suggestion" data-prompt="What tasks are still open?">What's on my plate? ↗</button><button class="suggestion" data-prompt="How are my savings goals going?">Check my goals ↗</button></div>
+      <form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Ask Little Wins anything about your life..." autocomplete="off"><button class="send-button" aria-label="Send message">↗</button></form>
+      <p class="assistant-disclaimer">Little Wins provides organisational and budgeting support, not regulated financial advice. Check important decisions yourself.</p>
+     </div>
+     <aside class="assistant-side"><div class="panel"><span class="eyebrow purple">YOUR CONTEXT</span><h3>Connected to your life.</h3><p class="muted">The assistant can use these records to personalise answers.</p><div class="context-row"><span>↗</span><div><b>Money</b><small>Income, expenses & budgets</small></div><i>●</i></div><div class="context-row"><span>☑</span><div><b>Tasks</b><small>Open and completed tasks</small></div><i>●</i></div><div class="context-row"><span>◎</span><div><b>Goals</b><small>Targets and progress</small></div><i>●</i></div></div><div class="tip-card"><span>✦ A LITTLE TIP</span><p>The more consistently you record your activity, the more useful your insights become.</p></div></aside>
+    </div>
+   </section>
+  </div>
+ </main>
+</div>
+<div id="modal" class="modal" hidden><div class="modal-backdrop"></div><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+<script src="/app.js"></script>
+</body></html>
