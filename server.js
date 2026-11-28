@@ -9,6 +9,7 @@ const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const crypto = require("crypto");
 const OpenAI = require("openai");
+const path = require("path");
 const fs = require("fs");
 
 const app = express();
